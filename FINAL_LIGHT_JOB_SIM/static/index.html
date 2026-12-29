@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light Show Simulator &mdash; DMX Moving Head Simulator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/static/vendor/three.module.js",
+        "three/addons/controls/OrbitControls.js": "/static/vendor/OrbitControls.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header id="toolbar">
+    <h1>Light Show Simulator</h1>
+    <button id="demoBtn">Preview lights</button>
+    <button id="playBtn">&#9654; Play</button>
+    <button id="stopBtn">&#9632; Stop</button>
+    <span id="status" class="status idle">idle</span>
+    <span id="conn" class="conn">connecting&hellip;</span>
+    <span id="error" class="error"></span>
+  </header>
+
+  <main>
+    <div id="viewport"></div>
+    <aside id="panel">
+      <h2>DMX Channels</h2>
+      <div id="fixtures"></div>
+    </aside>
+  </main>
+
+  <div id="modal" class="hidden">
+    <div class="modal-box">
+      <h2>Choose a show file to run</h2>
+      <ul id="showList"></ul>
+      <button id="modalCancel">Cancel</button>
+    </div>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

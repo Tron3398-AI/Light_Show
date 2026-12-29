@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Show Control</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Light Show Control</h1>
+    <span id="phase-pill" class="pill idle">idle</span>
+  </header>
+
+  <main>
+    <!-- Step 1: song input -->
+    <section class="card">
+      <h2>1 · What song do you want?</h2>
+      <div class="row">
+        <input id="query" type="text" placeholder="Search by title or artist"
+               autocomplete="off">
+        <button id="create-btn" class="primary">Create Light Show</button>
+      </div>
+      <div class="prompt-editor">
+        <p id="designer" role="status"></p>
+        <label for="prompt-addition">Lighting direction <span>(optional)</span></label>
+        <textarea id="prompt-addition" rows="4" maxlength="4000"
+                  placeholder="Example: Make the first chorus blue and purple, hold movement during quiet vocals, then use fast mirrored sweeps for the final chorus."></textarea>
+        <div class="prompt-editor-meta">
+          <span>Your instructions are added before the musical analysis. Built-in fixture safety rules remain active.</span>
+          <span id="prompt-count">0 / 4000</span>
+        </div>
+      </div>
+      <div class="or-divider"><span>or</span></div>
+      <div id="existing-show" class="existing hidden">
+        <div class="existing-info">
+          <div class="existing-title">Reuse the last designed show</div>
+          <div id="existing-detail" class="existing-detail"></div>
+        </div>
+        <button id="use-existing-btn">Load existing show</button>
+      </div>
+      <div id="no-existing" class="existing-none hidden">
+        No previously designed show found — create one above.
+      </div>
+    </section>
+
+    <!-- Pipeline progress -->
+    <section class="card">
+      <h2>2 · Pipeline</h2>
+      <ol class="steps">
+        <li id="step-search">Search YouTube</li>
+        <li id="step-download">Download audio (yt-dlp)</li>
+        <li id="step-design">Design the light cues</li>
+      </ol>
+      <div id="candidates-wrap" class="candidates-wrap hidden">
+        <div class="candidates-title">Pick a video:</div>
+        <div id="candidates" class="candidates"></div>
+      </div>
+      <div id="video-card" class="video hidden">
+        <img id="video-thumb" alt="thumbnail">
+        <div>
+          <div id="video-title" class="video-title"></div>
+          <div id="video-channel" class="video-channel"></div>
+          <div id="song-file" class="song-file"></div>
+        </div>
+      </div>
+      <div id="error-box" class="error hidden"></div>
+      <button id="retry-design-btn" class="hidden">Retry design</button>
+    </section>
+
+    <section class="card">
+      <h2>Saved show versions</h2>
+      <div id="show-library" class="show-library">
+        <div class="existing-none">No archived versions yet.</div>
+      </div>
+    </section>
+
+    <!-- Audio output calibration -->
+    <section class="card">
+      <h2>3 · Audio synchronization</h2>
+      <div id="audio-route" class="route-status">Detecting the current audio output…</div>
+      <p class="help">
+        Local and wired outputs can use reported device latency. Bluetooth and
+        AirPlay must be measured once per output so the lights wait for the
+        sound that is actually heard.
+      </p>
+      <div class="row calibration-row">
+        <label>
+          Measured output latency (ms)
+          <input id="latency-ms" type="number" min="0" max="10000" step="1" placeholder="e.g. 2000">
+        </label>
+        <label>
+          Fine trim (ms)
+          <input id="trim-ms" type="number" min="-2000" max="2000" step="1" value="0">
+        </label>
+        <button id="test-calibration-btn" class="primary">Run click/flash test</button>
+        <button id="save-calibration-btn">Save for this output</button>
+      </div>
+      <div id="calibration-result" class="ready-msg hidden"></div>
+    </section>
+
+    <!-- Step 4: run it -->
+    <section class="card">
+      <h2>4 · Show time</h2>
+      <div id="ready-msg" class="ready-msg hidden">Show is designed and ready.</div>
+      <div class="row">
+        <button id="start-btn" class="start hidden">&#9654; Start Show</button>
+        <button id="stop-btn" class="stop hidden">&#9632; Stop Show</button>
+      </div>
+    </section>
+
+    <!-- Backend log -->
+    <section class="card">
+      <h2>Backend log</h2>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

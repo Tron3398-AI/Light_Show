@@ -1,0 +1,18 @@
+{
+  "fixtures": [
+    {
+      "name": "MFL_Moving_Head_1",
+      "profile": "mfl_13ch",
+      "pan_mirror": false,
+      "home_pan_deg": 270,
+      "home_tilt_deg": 135
+    },
+    {
+      "name": "MFL_Moving_Head_2",
+      "profile": "mfl_13ch",
+      "pan_mirror": true,
+      "home_pan_deg": 270,
+      "home_tilt_deg": 135
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "MFL 10W RGBW Moving Head (13 channel)",
+  "channel_count": 13,
+  "channels": {
+    "pan": 0,
+    "pan_fine": 1,
+    "tilt": 2,
+    "tilt_fine": 3,
+    "speed": 4,
+    "dimmer": 5,
+    "strobe": 6,
+    "red": 7,
+    "green": 8,
+    "blue": 9,
+    "white": 10,
+    "function": 11,
+    "reset": 12
+  },
+  "pan_range_deg": 540,
+  "tilt_range_deg": 270,
+  "max_pan_speed_deg_per_second": 360,
+  "max_tilt_speed_deg_per_second": 240,
+  "max_strobe": 180
+}

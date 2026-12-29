@@ -1,0 +1,47 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.light_show/
+.light_show_calibration.wav
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Generated show artifacts
+show_keyframes.json
+full_prompt.txt
+raw_gemini_response.txt
+
+# Downloaded or user-supplied media
+*.m4a
+*.mp3
+*.mp4
+*.webm
+*.opus
+*.wav
+
+# Editors and operating systems
+.DS_Store
+.vscode/
+
+*.flac
+*.aac
+*.aiff
+*.ogg
+*.mov
+*.mkv
+*.part
+*.ytdl
+*.webp
+*.info.json
+*.log
+*.pem
+*.key
+*.egg-info/
+build/
+dist/
